@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center min-vh-75 mt-5">
+    <div class="col-lg-6 animate-fade">
+        <h1 class="hero-text mb-4">Analyze Your Career Readiness.</h1>
+        <p class="lead text-muted mb-5">Skill Gap Mirror helps you identify the gap between your current skills and your
+            dream career. Get a personalized roadmap to success today.</p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg px-4 py-3">Start Assessment</a>
+            <a href="#how-it-works" class="btn btn-outline-light btn-lg px-4 py-3">Learn More</a>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-5 mt-lg-0">
+        <div class="glass-card text-center p-5">
+            <div class="row g-4">
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-value">6+</div>
+                        <div class="text-muted small">Career Paths</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="text-muted small">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="how-it-works" class="py-5 mt-5">
+    <h2 class="text-center mb-5">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4 text-center">
+            <div class="glass-card h-100">
+                <i class="fas fa-user-circle fa-3x text-primary mb-4"></i>
+                <h4>Setup Profile</h4>
+                <p class="text-muted">Enter your academic details, skills, and current level of expertise.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="glass-card h-100">
+                <i class="fas fa-briefcase fa-3x text-secondary mb-4"></i>
+                <h4>Select Career</h4>
+                <p class="text-muted">Pick your dream job from Software Engineering to AI and Data Science.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="glass-card h-100">
+                <i class="fas fa-chart-line fa-3x text-success mb-4"></i>
+                <h4>Get Roadmap</h4>
+                <p class="text-muted">Receive a detailed gap analysis and resource-rich learning roadmap.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

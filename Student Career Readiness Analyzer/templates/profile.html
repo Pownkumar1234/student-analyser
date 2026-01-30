@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card">
+            <h2 class="mb-4">Student Profile</h2>
+            <form method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control bg-transparent text-white border-secondary"
+                            value="{{ profile.name if profile else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Department</label>
+                        <input type="text" name="department"
+                            class="form-control bg-transparent text-white border-secondary"
+                            value="{{ profile.department if profile else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Year of Study</label>
+                        <select name="year" class="form-select bg-dark text-white border-secondary">
+                            <option value="1st Year" {% if profile and profile.year=='1st Year' %}selected{% endif %}>
+                                1st Year</option>
+                            <option value="2nd Year" {% if profile and profile.year=='2nd Year' %}selected{% endif %}>
+                                2nd Year</option>
+                            <option value="3rd Year" {% if profile and profile.year=='3rd Year' %}selected{% endif %}>
+                                3rd Year</option>
+                            <option value="Final Year" {% if profile and profile.year=='Final Year' %}selected{% endif
+                                %}>Final Year</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">CGPA</label>
+                        <input type="number" step="0.01" name="cgpa"
+                            class="form-control bg-transparent text-white border-secondary"
+                            value="{{ profile.cgpa if profile else '' }}" required>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5>Skills & Expertise</h5>
+                    <div id="skill-container">
+                        {% if profile %}
+                        {% set skills_dict = json.loads(profile.skills) if profile.skills else {} %}
+                        {% for skill, level in skills_dict.items() %}
+                        <div class="row g-2 mb-2 skill-row">
+                            <div class="col-md-7">
+                                <input type="text" name="skills[]"
+                                    class="form-control bg-transparent text-white border-secondary" value="{{ skill }}"
+                                    placeholder="Skill Name">
+                            </div>
+                            <div class="col-md-4">
+                                <select name="levels[]" class="form-select bg-dark text-white border-secondary">
+                                    <option value="Beginner" {% if level=='Beginner' %}selected{% endif %}>Beginner
+                                    </option>
+                                    <option value="Intermediate" {% if level=='Intermediate' %}selected{% endif %}>
+                                        Intermediate</option>
+                                    <option value="Advanced" {% if level=='Advanced' %}selected{% endif %}>Advanced
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-outline-danger w-100 remove-skill"><i
+                                        class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="row g-2 mb-2 skill-row">
+                            <div class="col-md-7">
+                                <input type="text" name="skills[]"
+                                    class="form-control bg-transparent text-white border-secondary"
+                                    placeholder="Skill Name (e.g. Python)">
+                            </div>
+                            <div class="col-md-4">
+                                <select name="levels[]" class="form-select bg-dark text-white border-secondary">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="add-skill">Add More
+                        Skill</button>
+                </div>
+
+                <div class="mt-4">
+                    <label class="form-label">Mini Projects (Comma separated)</label>
+                    <textarea name="projects" class="form-control bg-transparent text-white border-secondary"
+                        rows="3">{{ profile.projects if profile else '' }}</textarea>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label">Certifications</label>
+                    <textarea name="certifications" class="form-control bg-transparent text-white border-secondary"
+                        rows="2">{{ profile.certifications if profile else '' }}</textarea>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label">Interests</label>
+                    <input type="text" name="interests" class="form-control bg-transparent text-white border-secondary"
+                        value="{{ profile.interests if profile else '' }}">
+                </div>
+
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-primary w-100 py-3">Save Profile & Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('add-skill').addEventListener('click', () => {
+        const container = document.getElementById('skill-container');
+        const div = document.createElement('div');
+        div.className = 'row g-2 mb-2 skill-row';
+        div.innerHTML = `
+        <div class="col-md-7">
+            <input type="text" name="skills[]" class="form-control bg-transparent text-white border-secondary" placeholder="Skill Name">
+        </div>
+        <div class="col-md-4">
+            <select name="levels[]" class="form-select bg-dark text-white border-secondary">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button type="button" class="btn btn-outline-danger w-100 remove-skill">X</button>
+        </div>
+    `;
+        container.appendChild(div);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('remove-skill')) {
+            e.target.closest('.skill-row').remove();
+        }
+    });
+</script>
+{% endblock %}

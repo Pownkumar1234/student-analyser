@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-5">
+    <h2>Choose Your Dream Career</h2>
+    <p class="text-muted">Select the role you are aiming for to analyze your skill gap.</p>
+</div>
+
+<form method="POST">
+    <div class="row g-4 justify-content-center">
+        {% for career in careers %}
+        <div class="col-md-4">
+            <div class="glass-card text-center career-option h-100" style="cursor: pointer;">
+                <input type="radio" name="career" value="{{ career }}" class="form-check-input d-none"
+                    id="career-{{ loop.index }}" required>
+                <label for="career-{{ loop.index }}" class="w-100 h-100">
+                    <div class="py-4">
+                        <i
+                            class="fas {% if 'Developer' in career %}fa-code{% elif 'Data' in career %}fa-database{% elif 'AI' in career %}fa-robot{% else %}fa-shield-alt{% endif %} fa-3x text-primary mb-3"></i>
+                        <h4 class="mb-0">{{ career }}</h4>
+                    </div>
+                </label>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+        <button type="submit" class="btn btn-primary btn-lg px-5 py-3">Analyze Readiness</button>
+    </div>
+</form>
+
+<style>
+    .career-option:hover {
+        border-color: var(--primary-color);
+    }
+
+    .career-option input:checked+label .glass-card {
+        border: 2px solid var(--primary-color);
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Radio checked styling fix */
+    input[type="radio"]:checked+label {
+        display: block;
+        background: rgba(99, 102, 241, 0.15);
+        border: 1px solid var(--primary-color) !important;
+        border-radius: 20px;
+    }
+</style>
+{% endblock %}

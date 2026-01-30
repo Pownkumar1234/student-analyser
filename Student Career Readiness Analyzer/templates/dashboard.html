@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="glass-card mb-4">
+            <h4>Readiness Overview</h4>
+            <div class="text-center py-4">
+                <div class="stat-value">{{ assessment.match_percentage }}%</div>
+                <div
+                    class="badge {% if readiness == 'Job Ready' %}bg-success{% elif readiness == 'Developing' %}bg-warning{% else %}bg-danger{% endif %} mb-3">
+                    {{ readiness }}
+                </div>
+                <p class="text-muted small">Match with <strong>{{ assessment.career_goal }}</strong></p>
+            </div>
+            <div class="progress mb-2">
+                <div class="progress-bar" role="progressbar" style="width: {{ assessment.match_percentage }}%"></div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h5>Missing Skills</h5>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for skill in missing %}
+                <li class="list-group-item bg-transparent text-white border-secondary px-0">
+                    <i class="fas fa-times-circle text-danger me-2"></i> {{ skill }}
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="{{ url_for('roadmap') }}" class="btn btn-primary w-100 mt-4">View My Roadmap</a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="glass-card mb-4 h-100">
+            <h5>Skill Gap Analysis Dashboard</h5>
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <canvas id="radarChart" height="300"></canvas>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-md-12">
+                    <canvas id="barChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const radarCtx = document.getElementById('radarChart').getContext('2d');
+    const barCtx = document.getElementById('barChart').getContext('2d');
+
+    const missingCount = {{ missing| length }};
+    const matchPct = {{ assessment.match_percentage }};
+
+    new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+            labels: ['Technical skills', 'Projects', 'CGPA', 'Certifications', 'Readiness'],
+            datasets: [{
+                label: 'Current Profile',
+                data: [matchPct, (matchPct > 50 ? 80 : 40), 75, 60, matchPct],
+                backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                borderColor: '#6366f1',
+                pointBackgroundColor: '#6366f1'
+            }]
+        },
+        options: {
+            scales: {
+                r: {
+                    angleLines: { color: 'rgba(255,255,255,0.1)' },
+                    grid: { color: 'rgba(255,255,255,0.1)' },
+                    pointLabels: { color: '#94a3b8' },
+                    ticks: { display: false }
+                }
+            },
+            plugins: { legend: { labels: { color: '#fff' } } }
+        }
+    });
+
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Matched Skills', 'Missing Skills'],
+            datasets: [{
+                label: 'Skill Count',
+                data: [6 - missingCount, missingCount],
+                backgroundColor: ['#6366f1', '#f43f5e']
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#94a3b8' } },
+                x: { ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+</script>
+{% endblock %}

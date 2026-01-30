@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-8">
+        <h2>Admin Analytics Dashboard</h2>
+        <p class="text-muted">Monitor student readiness and career interest trends.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ url_for('download_csv') }}" class="btn btn-outline-primary"><i class="fas fa-download me-2"></i>
+            Download CSV Report</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    {% for career, count in stats.items() %}
+    <div class="col-md-3">
+        <div class="glass-card text-center">
+            <h5 class="text-muted small mb-1">{{ career }}</h5>
+            <div class="h2 mb-0">{{ count }}</div>
+            <div class="text-muted small">Signups</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="glass-card">
+    <h5>Recent Student Assessments</h5>
+    <div class="table-responsive mt-3">
+        <table class="table table-dark table-hover mb-0">
+            <thead class="text-secondary">
+                <tr>
+                    <th>Student Name</th>
+                    <th>Department</th>
+                    <th>Career Goal</th>
+                    <th>Match %</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a, p, u in assessments %}
+                <tr class="align-middle">
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.department }}</td>
+                    <td>{{ a.career_goal }}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="fw-bold me-2">{{ a.match_percentage }}%</div>
+                            <div class="progress flex-grow-1" style="height: 6px;">
+                                <div class="progress-bar" style="width: {{ a.match_percentage }}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-secondary">View Detail</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

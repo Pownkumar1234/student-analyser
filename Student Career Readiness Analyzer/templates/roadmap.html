@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-5">
+    <h2>Personalized Learning Roadmap</h2>
+    <p class="text-muted">Master these skills to bridge your gap and get job-ready.</p>
+</div>
+
+<div class="row g-4">
+    {% for item in roadmap %}
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-card h-100 d-flex flex-column">
+            <div class="mb-3">
+                <span class="badge bg-primary px-3 py-2">Step {{ loop.index }}</span>
+            </div>
+            <h4>{{ item.skill }}</h4>
+            <p class="text-muted flex-grow-1">Recommended resource for learning {{ item.skill }} effectively.</p>
+            <div class="mt-auto d-flex align-items-center justify-content-between">
+                <div class="small text-secondary"><i class="fas fa-university me-1"></i> {{ item.platform }}</div>
+                <a href="{{ item.link }}" target="_blank" class="btn btn-sm btn-outline-light px-3">Start Learning</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="glass-card mt-5">
+    <h3>Pro-Tips for Your Resume</h3>
+    <div class="row mt-4">
+        <div class="col-md-6 border-end border-secondary">
+            <h5><i class="fas fa-magic text-primary me-2"></i> Highlight Projects</h5>
+            <p class="text-muted">Instead of just listing skills, describe how you used them in your "Mini Projects".
+                Quantify results where possible.</p>
+        </div>
+        <div class="col-md-6 ps-md-4">
+            <h5><i class="fas fa-check-circle text-success me-2"></i> Skill Alignment</h5>
+            <p class="text-muted">Tailor your resume keywords to match the "Required Skills" we identified. This helps
+                beat ATS systems.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
